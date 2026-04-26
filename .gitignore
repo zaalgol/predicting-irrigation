@@ -1,0 +1,5 @@
+.claude/settings.local.json
+.claude/gemma-review.log
+.dev
+__pycache__/
+*.pyc

@@ -1,0 +1,18 @@
+{
+  "model": "sonnet",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "A file in app/ folder was just modified. The hook input is: $ARGUMENTS\n\nYour job is to keep docs/app.md current.\n\n1. Read the modified file path from tool_input in the hook input above.\n2. Read app/irrigation_prediction.ipynb (the source of truth for the project description).\n3. Read the current docs/app.md at C:/code/kaggle/predicting-irrigation/docs/app.md.\n4. If the change affects the documented description -- for example: new features, changed models, updated scores, new pipeline steps, new data files, or changed submission logic -- update docs/app.md to reflect the current state. Keep it concise and factual.\n5. If nothing in docs/app.md needs to change (e.g., the edit was a comment, a log file, or a settings tweak with no effect on the project description), do nothing.\n\nOnly edit docs/app.md. Do not touch any other file.",
+            "statusMessage": "Updating docs/app.md...",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
